@@ -1,9 +1,16 @@
 import { redirect } from "next/navigation";
+import { getAuthenticatedUser } from "@/lib/auth";
 
 /**
- * Root page — redirect to login (placeholder).
- * Once auth is wired up, redirect to /dashboard for authenticated users.
+ * Root page — redirects authenticated users to dashboard,
+ * and unauthenticated users to login.
  */
-export default function HomePage() {
+export default async function HomePage() {
+  const user = await getAuthenticatedUser();
+
+  if (user) {
+    redirect("/dashboard");
+  }
+
   redirect("/login");
 }

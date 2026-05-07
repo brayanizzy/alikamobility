@@ -131,6 +131,21 @@ export interface User extends BaseEntity {
   supabase_uid: UUID; // links to Supabase Auth users table
 }
 
+/**
+ * Profile extends Supabase auth.users with app-level identity.
+ * Maps to the `profiles` table in Supabase.
+ */
+export interface Profile extends BaseEntity {
+  id: UUID; // same as auth.users.id
+  organization_id: UUID | null;
+  role: "super_admin" | "admin_association" | "chef_parking" | "recouvreur" | "comptable";
+  full_name: string | null;
+  phone: string | null;
+  avatar_url: string | null;
+  is_active: boolean;
+  last_login: ISODateTime | null;
+}
+
 export interface Role extends BaseEntity {
   organization_id: UUID;
   name: string; // "admin", "collector", "manager", "viewer"

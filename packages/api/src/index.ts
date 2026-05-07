@@ -7,16 +7,22 @@ import type {
   Receipt,
   AuditLog,
   User,
+  Profile,
   Role,
   SyncQueue,
 } from "@alika/types";
 
 // ── Database schema type for Supabase ──────────────────────
 
+/**
+ * Supabase Database types matching the actual schema from migrations.
+ * Uses `any` for nested relations since TypeScript can't infer those automatically.
+ */
 export interface Database {
   public: {
     Tables: {
       organizations: { Row: Organization; Insert: Omit<Organization, "id" | "created_at" | "updated_at">; Update: Partial<Omit<Organization, "id">> };
+      profiles: { Row: Profile; Insert: Omit<Profile, "id" | "created_at" | "updated_at">; Update: Partial<Omit<Profile, "id" | "organization_id">> };
       taximen: { Row: Taximen; Insert: Omit<Taximen, "id" | "created_at" | "updated_at">; Update: Partial<Omit<Taximen, "id">> };
       parkings: { Row: Parking; Insert: Omit<Parking, "id" | "created_at" | "updated_at">; Update: Partial<Omit<Parking, "id">> };
       payments: { Row: Payment; Insert: Omit<Payment, "id" | "created_at" | "updated_at">; Update: Partial<Omit<Payment, "id">> };
