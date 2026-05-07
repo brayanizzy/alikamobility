@@ -1,0 +1,3 @@
+-- Placeholder for Supabase migrations
+-- Run: npx supabase db push
+-- Or use the Supabase dashboard SQL editor
